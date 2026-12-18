@@ -1,5 +1,5 @@
 # DHAAV
 
-Concept running-shoe store. Portfolio piece by Tanishiq Jaiswal.
+Concept running-shoe store. 
 
-Live: https://tanishhq.tech
+
