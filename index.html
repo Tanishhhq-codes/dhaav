@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="DHAAV D-01 — a concept running shoe store. Designed and built by Tanishiq Jaiswal." />
+<link rel="icon" href="data:," />
+<title>DHAAV® — D-01 Running Shoe Concept Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="#top">DHAAV<sup>®</sup></a>
+  <nav aria-label="Sections">
+    <a href="#shop">Shop</a>
+    <a href="#anatomy">Anatomy</a>
+    <a href="#story">Story</a>
+    <a href="#details">Details</a>
+  </nav>
+  <button class="cart-btn" id="cartOpen" aria-haspopup="dialog">Bag (<span id="cartCount">0</span>)</button>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero" id="hero">
+    <div class="hero-stage" id="heroStage">
+      <div class="hero-word display" aria-hidden="true">
+        <span class="line1">RUN</span>
+        <span class="line2" id="heroWord">LOUD</span>
+      </div>
+      <div class="hero-meta">
+        <span class="mono">D-01 · Road racer</span>
+        <span class="name" id="heroName">5AM Volt</span>
+        <span class="mono" id="heroTag">Cobalt / Volt</span>
+      </div>
+      <div class="hero-price">
+        <div class="amt" id="heroPrice">₹12,999</div>
+        <div class="was">₹15,999</div>
+      </div>
+      <img class="hero-shoe" id="heroShoe" src="assets/image-1.webp"
+           alt="DHAAV D-01 running shoe in acid volt and cobalt, floating against a cobalt background" />
+    </div>
+
+    <div class="buy-strip">
+      <div class="buy-group" role="group" aria-label="Colourway">
+        <span class="mono">Colour</span>
+        <button class="swatch" data-colorway="volt" aria-pressed="true">
+          <span class="chip" style="background:#c8f52e"></span>5AM Volt
+        </button>
+        <button class="swatch" data-colorway="signal" aria-pressed="false">
+          <span class="chip" style="background:#ff4a1c"></span>Redline
+        </button>
+        <button class="swatch" data-colorway="bone" aria-pressed="false">
+          <span class="chip" style="background:#e6ddc9"></span>Dust
+        </button>
+      </div>
+      <div class="buy-group" id="sizeGroup" role="group" aria-label="Size, UK">
+        <span class="mono">UK size</span>
+      </div>
+      <button class="add-btn" id="addBtn">Add to bag — <span id="addPrice">₹12,999</span></button>
+      <p class="size-hint" id="sizeHint" role="alert">Pick a size first. UK 6 and 12 are gone in this drop.</p>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </div>
+
+  <!-- SHOP -->
+  <section id="shop">
+    <div class="sec-head">
+      <h2 class="display">The drop</h2>
+      <p>One shoe, three moods. Same foam, same plate — pick the volume you run at.</p>
+    </div>
+    <div class="grid" id="shopGrid"></div>
+  </section>
+
+  <!-- ANATOMY -->
+  <section class="anatomy" id="anatomy">
+    <div class="sec-head">
+      <h2 class="display">Anatomy</h2>
+      <p>Four layers, nothing decorative. Drag the slider — or move your pointer over the figure — to pull the shoe apart.</p>
+    </div>
+    <div class="anatomy-cols">
+      <div class="iso-wrap" id="isoWrap">
+        <svg id="isoSvg" viewBox="0 0 635 470" role="img"
+             aria-label="Isometric exploded diagram of the D-01: knit upper, carbon plate, foam midsole and rubber outsole layers">
+          <g id="isoLayers"></g>
+        </svg>
+        <div class="iso-controls">
+          <label class="mono" for="explode">Explode</label>
+          <input type="range" id="explode" min="0" max="100" value="35" />
+        </div>
+      </div>
+      <ol class="layer-list">
+        <li><span class="num">01</span><div>
+          <h3>Single-piece knit upper</h3>
+          <p>Woven in one pass, no seams to rub at kilometre eighteen. Locks the midfoot, lets the toes splay.</p>
+        </div></li>
+        <li><span class="num">02</span><div>
+          <h3>Full-length carbon plate</h3>
+          <p>A stiff lever under the forefoot. It does not run for you — it just stops your energy leaking sideways.</p>
+        </div></li>
+        <li><span class="num">03</span><div>
+          <h3>Sculpted foam midsole</h3>
+          <p>39mm of nitrogen-infused foam, carved into waves so it compresses where you land and rebounds where you leave.</p>
+        </div></li>
+        <li><span class="num">04</span><div>
+          <h3>Wet-grip outsole</h3>
+          <p>Thin rubber only where the road actually touches. Built for monsoon tarmac and painted crossings.</p>
+        </div></li>
+      </ol>
+    </div>
+    <div class="specs">
+      <div class="spec"><div class="v">238g</div><div class="k mono">Weight · UK 9</div></div>
+      <div class="spec"><div class="v">39mm</div><div class="k mono">Stack height</div></div>
+      <div class="spec"><div class="v">8mm</div><div class="k mono">Heel drop</div></div>
+      <div class="spec"><div class="v">500km</div><div class="k mono">Rated life</div></div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="story" id="story">
+    <img src="assets/image-2.webp"
+         alt="Poster-style illustration of a runner in volt shoes sprinting through an Indian city street at dawn under a red sun" />
+    <div class="story-copy">
+      <p class="mono">Meerut · 5:04 AM</p>
+      <h2 class="display">The city is <span class="accent-word">yours</span> before it wakes.</h2>
+      <p>DHAAV started with a simple observation: the best running in India happens before sunrise, on empty roads, in whatever shoes survived last season. The D-01 is built for that hour — loud enough to be seen by the one truck that is awake, soft enough for the other twenty-three hours of concrete.</p>
+    </div>
+  </section>
+
+  <!-- DETAILS -->
+  <section id="details">
+    <div class="sec-head">
+      <h2 class="display">Before you buy</h2>
+      <p>Sizing, shipping and the honest fine print.</p>
+    </div>
+    <div class="details-cols">
+      <div>
+        <h3 class="mono" style="margin-top:0">Size guide</h3>
+        <table>
+          <thead><tr><th>UK</th><th>EU</th><th>Foot (cm)</th><th>Fits</th></tr></thead>
+          <tbody>
+            <tr><td>7</td><td>41</td><td>25.7</td><td>Narrow</td></tr>
+            <tr><td>8</td><td>42</td><td>26.5</td><td>True to size</td></tr>
+            <tr><td>9</td><td>43</td><td>27.3</td><td>True to size</td></tr>
+            <tr><td>10</td><td>44.5</td><td>28.1</td><td>Wide friendly</td></tr>
+            <tr><td>11</td><td>46</td><td>29.0</td><td>Wide friendly</td></tr>
+          </tbody>
+        </table>
+        <p style="color:var(--muted)">Between sizes? Go half a size up. Feet swell after 10K, and your toenails will thank you.</p>
+      </div>
+      <div>
+        <details open>
+          <summary>Shipping</summary>
+          <p>Free across India on orders over ₹9,999 — which is every pair of D-01s. Dispatched in 48 hours, delivered in 3–5 working days.</p>
+        </details>
+        <details>
+          <summary>30-day road test</summary>
+          <p>Run in them for up to 30 days. If they are not the best shoe you own, send them back worn. We would rather learn than argue.</p>
+        </details>
+        <details>
+          <summary>Care</summary>
+          <p>Cold water, mild soap, air dry away from direct sun. Never the washing machine — the plate hates it, and so will you.</p>
+        </details>
+        <details>
+          <summary>Is DHAAV real?</summary>
+          <p>Not yet. This is a concept store — a design and front-end exercise. The bag works, the checkout is where the fiction ends.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="foot-word display" aria-hidden="true">DHAAV</p>
+  <div class="foot-row">
+    <span>DHAAV® is a concept store designed &amp; built by Tanishiq Jaiswal. Product renders are illustrative.</span>
+    <a href="https://tanishhq.tech" target="_blank" rel="noopener">tanishhq.tech</a>
+    <a href="https://github.com/Tanishhhq-codes" target="_blank" rel="noopener">GitHub</a>
+    <span class="mono">Meerut, India · Est. 5AM</span>
+  </div>
+</footer>
+
+<!-- CART -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <h2 id="drawerTitle">Your bag</h2>
+    <button class="close-btn" id="cartClose" aria-label="Close bag">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="drawer-foot">
+    <p class="ship-note" id="shipNote"></p>
+    <div class="ship-bar" aria-hidden="true"><div class="ship-fill" id="shipFill"></div></div>
+    <div class="total-row"><span class="mono">Subtotal</span><span class="amt" id="cartTotal">₹0</span></div>
+    <button class="checkout-btn" id="checkoutBtn" disabled>Checkout</button>
+    <div class="concept-note" id="conceptNote">
+      This is where the concept ends — no payment, no order placed. Want the receipt anyway?
+      <br /><button class="btn-ghost" id="copyBtn">Copy order summary</button>
+    </div>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+<script src="js/main.js"></script>
+</body>
+</html>
