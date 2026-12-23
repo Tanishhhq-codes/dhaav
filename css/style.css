@@ -8,7 +8,7 @@
     :root{ --paper:#101014; --ink:#f2efe6; --muted:#a8a499; --line:#f2efe6; --card:#1a1a20; }
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth; scroll-padding-top:4rem}
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
   body{
     margin:0; background:var(--paper); color:var(--ink);
@@ -115,7 +115,9 @@
   .shake{animation:shake .3s ease 2}
   @media (max-width:760px){
     .hero-stage{min-height:66svh}
-    .hero-shoe{object-fit:contain; object-position:center 46%; transform:none}
+    .hero-shoe{object-fit:contain; object-position:center 46%; transform:none;
+      -webkit-mask-image:linear-gradient(transparent 12%,#000 26%,#000 74%,transparent 86%);
+      mask-image:linear-gradient(transparent 12%,#000 26%,#000 74%,transparent 86%)}
     .hero-word{padding-top:4.4rem}
     .hero-meta .mono{display:none}
     .hero-price .was{display:none}
@@ -199,8 +201,15 @@
   /* ---------- story ---------- */
   .story{padding:0; position:relative}
   .story img{width:100%; height:min(92svh,860px); object-fit:cover; display:block}
+  .story::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(to top,rgba(8,8,12,.88),rgba(8,8,12,.5) 45%,transparent 75%);
+  }
+  @media (min-width:761px){
+    .story::after{background:linear-gradient(75deg,rgba(8,8,12,.85),rgba(8,8,12,.55) 28%,transparent 52%)}
+  }
   .story-copy{
-    position:absolute; left:clamp(1rem,4vw,2.5rem); bottom:clamp(1.25rem,5vw,3rem);
+    position:absolute; z-index:1; left:clamp(1rem,4vw,2.5rem); right:clamp(1rem,4vw,2.5rem); bottom:clamp(1.25rem,5vw,3rem);
     color:#fff; max-width:36rem; text-shadow:0 2px 18px rgba(0,0,0,.55);
   }
   .story-copy h2{font-size:clamp(2.6rem,7.5vw,5.5rem); margin:0 0 .6rem}
@@ -290,3 +299,8 @@
   }
   .toast.show{transform:translate(-50%,0); visibility:visible}
   @media (prefers-reduced-motion: reduce){ .toast{transition:none} }
+  /* on phones the bag fills the screen, so keep the toast off its items */
+  @media (max-width:760px){
+    .toast{top:auto; bottom:17rem; width:max-content; transform:translate(-50%,2rem)}
+    .toast.show{transform:translate(-50%,0)}
+  }
